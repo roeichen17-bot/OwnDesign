@@ -212,3 +212,8 @@ Production created but not live (no secrets, `main` lacks the files). Subagents 
 by the owner's decision. Commits `76eb64c`, `d8a91c0`, `d5d342d`, `de5af69`, `e15a44a`. Pages:
 [deployment](deployment.md) (new), [security](security.md), [testing](testing.md), [open-items](open-items.md),
 [decisions](decisions.md), [index](index.md); `README.md`, `CLAUDE.md`.
+
+## [2026-11-30] decision | The fork is the deploy source of truth
+Upstream `origin/dev` had gained its own Railway frontend files (commit `39f968f`) in parallel. The owner chose to
+work from the fork only: nothing merged from or pushed to upstream. Pages: [deployment](deployment.md),
+[open-items](open-items.md).

@@ -13,8 +13,9 @@ One Railway project, `atelier`, in the `roeichen17-bot` workspace. Railway build
 | `dev` | `dev` | https://backend-dev-d2802a42.up.railway.app | https://frontend-dev-ac4f2d04.up.railway.app |
 | `production` | `main` | https://backend-production-775eb20c.up.railway.app | https://frontend-production-1a1cd4b5.up.railway.app |
 
-A push to the fork's branch deploys that environment. **The fork must be kept in step with upstream**
-(`git push fork dev:dev`, and `main` only when the owner moves it), or the deploys fall behind.
+A push to the fork's branch deploys that environment (`git push fork dev`). **The fork is the source of truth for
+this deployment** (owner's decision, 2026-11-30); upstream `JonathanZouari/OwnDesign` is not merged or pushed to.
+Upstream has its own, separate Railway files (commit `39f968f`), which were not taken.
 
 ## Services
 

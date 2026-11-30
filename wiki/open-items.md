@@ -74,8 +74,8 @@ See [deployment.md](deployment.md).
   exact redirect URLs to the production frontend, and adds the dev frontend URL to the dev project's redirects.
 - **`main` has no deploy files** (`Dockerfile`, `Caddyfile`, entrypoint), so a production build fails until
   `dev` is merged into `main`.
-- **The fork is the deploy source.** Turn on branch protection for `main` and 2FA on the fork's account, and
-  keep it in step with upstream.
+- **The fork is the deploy source.** Turn on branch protection for `main` and 2FA on the fork's account. The fork
+  and upstream now diverge (both have Railway files of their own); reconciling them is the owners' call.
 - **Dev uses the local Supabase secret key.** Issue a separate key for Railway so each can be revoked alone.
 - **OpenAI on a public URL:** set a spending cap before adding `OPENAI_API_KEY`.
 - `/docs` and `/openapi.json` are public on the deployed backend.
