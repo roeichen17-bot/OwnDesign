@@ -13,7 +13,8 @@ from supabase import Client, ClientOptions, create_client
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    # hide_input_in_errors: a startup error on a misconfigured deploy would otherwise log the secret key.
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
     supabase_url: str
     supabase_publishable_key: str
