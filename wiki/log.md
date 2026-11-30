@@ -200,3 +200,15 @@ Pages: [overview](overview.md), [architecture](architecture.md), [decisions](dec
 
 ## [2026-11-26] security | Review of the villa demo (in the contributor's fork)
 No finding. Pages: [security](security.md).
+
+## [2026-11-30] infra | Railway: project atelier, environments dev and production
+Plan approved by the owner; plan reviewed for security first (five high findings, all built in). Deploy source:
+the fork `roeichen17-bot/OwnDesign`. Frontend image (Caddy, allow-list, security headers, config written at
+start), backend on Railpack; settings on the services because Railway refused `railway.json`. Dev variables
+piped by stdin, secret key sealed, PR deploys off. Code review fixed a trailing-slash bug; the setup found that
+a settings error printed secret values (fixed). `security-review` on the commits: no finding. Tests: frontend
+90 passed; backend 101 passed, 1 flaky browser test failed then passed alone, 6 skipped; against dev 6 passed.
+Production created but not live (no secrets, `main` lacks the files). Subagents ran on Opus 5.5, not Fable 5.2,
+by the owner's decision. Commits `76eb64c`, `d8a91c0`, `d5d342d`, `de5af69`, `e15a44a`. Pages:
+[deployment](deployment.md) (new), [security](security.md), [testing](testing.md), [open-items](open-items.md),
+[decisions](decisions.md), [index](index.md); `README.md`, `CLAUDE.md`.

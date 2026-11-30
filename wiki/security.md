@@ -82,6 +82,17 @@ every file name inside the asset folder and writes only model, image and sky typ
 its policy allows one import map by hash. Not checked: the vendored addons beyond targeted searches. The policy
 does not restrict where images and requests load from.
 
+## Review of the Railway deployment
+
+Plan reviewed before it ran, then `security-review` and a code review on the commits. Built in from the plan
+review: an entrypoint check that a newline cannot bypass, `https://` required; an allow-list Dockerfile that
+keeps the local `config.js`, tests and scripts out of the image; HTTP security headers including
+`frame-ancestors 'none'`; secrets passed through stdin and the secret key sealed; PR deploys off; exact Auth
+redirect URLs only. Found later and fixed: a missing setting made the startup error print every value received,
+secret key included (`hide_input_in_errors`, commit `de5af69`); a trailing slash in `API_URL` broke every call.
+`security-review` on the commits: no finding. What remains: [open-items](open-items.md#deployment). Details:
+[deployment](deployment.md).
+
 ## Every stage
 
 Run the `security-review` skill on the branch's local commits before pushing (`CLAUDE.md`, step 7), and add

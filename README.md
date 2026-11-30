@@ -73,8 +73,15 @@ supabase config push      # applies the auth settings declared in supabase/confi
 `supabase/config.toml` currently holds **development** values: email confirmation is off and the
 site URL is `localhost:5500`. Production needs confirmation on, custom SMTP, and its own URLs.
 
+## Deploy
+
+Railway, one project with environments `dev` (branch `dev`) and `production` (branch `main`), each with a
+`backend` and a `frontend` service, built from the fork `roeichen17-bot/OwnDesign`. The frontend image
+writes `js/config.js` at start from `API_URL`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`; the backend reads
+the same variables as `backend/.env`. Settings, variables and rules: [`wiki/deployment.md`](wiki/deployment.md).
+
 ## Not in Phase 1
 
 Design brief, moodboards, AI consultant, renderings, budget, dossier, messaging and tasks, studio
 branding, invitation emails (the designer copies an invite link), per-project team permissions,
-Railway deployment files, rate limiting, subscriptions and credits.
+rate limiting, subscriptions and credits.

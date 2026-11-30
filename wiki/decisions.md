@@ -43,3 +43,9 @@ Such lines are moved here and reworded when the pull request is merged.
 - **A realistic villa demo** (contributor's pull request): warm country style, two floors, a separate page and
   not an editor feature, free downloaded models that a script fetches instead of committing them. It allows one
   inline import map by hash, which keeps the vendored files unmodified.
+- **Railway for deployment** (2026-11-30, the owner): one project, environments `dev` and `production` on the
+  branches of the same names, a backend and a frontend service in each. Railway builds from the owner's fork
+  `roeichen17-bot/OwnDesign`, chosen over the upstream repository; production gets its own Supabase project.
+  Service settings live in Railway, because it no longer reads `railway.json` ([deployment](deployment.md)).
+- **Subagents on Opus 5.5 for the deployment work** (2026-11-30, the owner): Fable 5.2 needed usage credits that
+  were not on, a one-time departure from the model rule in `CLAUDE.md`.

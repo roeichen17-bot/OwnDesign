@@ -63,8 +63,26 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - Rate limiting on the API.
 - `connect-src` in the content security policy, per environment.
-- Railway deployment files and environments.
 - Sign-out does not invalidate an already issued token before it expires.
+
+## Deployment
+
+See [deployment.md](deployment.md).
+
+- **Production is not live.** The owner creates a separate Supabase project, runs the migrations on it (needs
+  approval), enters its values in the production services (seal the secret key), sets its Auth Site URL and
+  exact redirect URLs to the production frontend, and adds the dev frontend URL to the dev project's redirects.
+- **`main` has no deploy files** (`Dockerfile`, `Caddyfile`, entrypoint), so a production build fails until
+  `dev` is merged into `main`.
+- **The fork is the deploy source.** Turn on branch protection for `main` and 2FA on the fork's account, and
+  keep it in step with upstream.
+- **Dev uses the local Supabase secret key.** Issue a separate key for Railway so each can be revoked alone.
+- **OpenAI on a public URL:** set a spending cap before adding `OPENAI_API_KEY`.
+- `/docs` and `/openapi.json` are public on the deployed backend.
+- The villa assets are not in the image, so the villa demo shows a loading error when deployed.
+- The Caddy container runs as root.
+- Locally, `frontend/js/config.js` pointing at a port other than 8000 makes the eight browser journeys fail
+  ("Cannot reach the server"); they pass with a backend on that port too.
 
 ## CI
 

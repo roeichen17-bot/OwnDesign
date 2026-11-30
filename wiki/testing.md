@@ -17,6 +17,9 @@ First E2E run needs `uv run playwright install chromium`. Integration and E2E te
 | `backend/tests/test_geometry.py` | unit, edge | geometry validation: bounds, duplicates, openings outside walls |
 | `backend/tests/test_api.py` | integration, edge | auth, studios, invites, projects, versions, isolation, quotas, 413 on chunked upload, studio activity (members only) |
 | `backend/tests/test_e2e.py` | end to end, edge | client journey (portal, wizard, editor, sign-up, save, reload); designer journey (studio dashboard metrics, invite, project cards, search, activity, edit a client's project); portal entry points (personal invite, blank canvas, invalid links, markup and long names) |
+| `backend/tests/test_deployed.py` | end to end, edge | a deployed environment, only with `DEPLOY_FRONTEND_URL`/`DEPLOY_BACKEND_URL` set (skipped otherwise): health, generated config, headers, 404 for private files, CORS look-alikes, forged tokens, sign-in page ([deployment](deployment.md)) |
+| `backend/tests/test_settings.py` | unit | a settings error never prints the values it received |
+| `frontend/tests/entrypoint.test.js` | unit, edge | the frontend container's config script: missing, empty, injected, newline, non-https, trailing slash |
 | `frontend/tests/plan.test.js` | unit | plan functions: add, move, remove, undo, rooms from the wizard |
 | `frontend/tests/studio.test.js` | unit, edge | dashboard metrics, activity sentences, project filter |
 | `frontend/tests/villa.test.js` | unit, edge | villa: every room reachable on foot, stairs, pool and fence, import map policy |
@@ -54,6 +57,12 @@ the environment ("not allowed to deploy to ci"), with no step run; with the secr
 failed in its first step. Not yet seen: a green `backend` run. It waits for the CI secret key.
 
 ## Last result
+
+2026-11-30, Railway deployment: frontend 90 passed. Backend full run: 101 passed, 1 failed, 6 skipped (the
+deployed-environment tests, no URL). The failure, `test_designer_sees_the_clients_brief_materials_and_moodboard`,
+passed when run alone; it is in code this change did not touch and is recorded as flaky. The local
+`config.js` points at port 8001, so the run had a second backend on 8001 (see Gotchas in
+[open-items](open-items.md#deployment)). `test_deployed.py` against dev: 6 passed.
 
 2026-11-26, villa demo, as run by its contributor on their own Supabase project: frontend 85 passed. Backend:
 100 passed in a full run where the new villa journey timed out in a software-drawing browser; the journey was
