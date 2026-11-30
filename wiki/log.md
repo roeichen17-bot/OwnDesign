@@ -223,3 +223,9 @@ On the owner's request: `main` fast-forwarded to `dev` (`e10415e`) and pushed to
 the dev Supabase values through stdin (secret key sealed), temporarily, by the owner's decision. Both production
 services deployed `e10415e` by hand (no push trigger yet). `test_deployed.py` against production: 6 passed.
 Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+## [2026-11-30] test | Full verification after the production deploy
+Frontend 90 passed. Backend 102 passed, 6 skipped (deployed tests without a URL). `test_deployed.py`: dev 6
+passed, production 6 passed. Railway: dev on `40d5622`, production on `e10415e`, all SUCCESS. A temporary demo
+account was created for the owner; it signs in against production. Pages: [testing](testing.md),
+[open-items](open-items.md).

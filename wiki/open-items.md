@@ -75,6 +75,8 @@ See [deployment.md](deployment.md).
 - **Production runs on the dev Supabase project** (temporary, owner's decision). To separate: the owner creates a
   Supabase project, runs the migrations on it (needs approval), replaces the production values (seal the secret
   key), and sets its Auth Site URL and exact redirect URLs to the production frontend.
+- **A temporary demo account** (`@atelier-demo.example.com`, created 2026-11-30 for the owner to try production)
+  lives in the dev Supabase project. The test cleanup does not remove it; delete it when no longer needed.
 - **Auth redirect URLs** do not list the Railway domains yet. Not needed while email confirmation is off and the
   frontend sends no `redirectTo`; needed before emails or password reset.
 - **The fork is the deploy source.** Turn on branch protection for `main` and 2FA on the fork's account. The fork
