@@ -69,6 +69,9 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 
 See [deployment.md](deployment.md).
 
+- **A push does not deploy yet.** The Railway GitHub App is not installed on the fork, so Railway cannot create
+  deployment triggers and deploys are manual (`railway redeploy` or the dashboard). The owner installs the app for
+  `OwnDesign`; then a trigger per service and environment is created.
 - **Production is not live.** The owner creates a separate Supabase project, runs the migrations on it (needs
   approval), enters its values in the production services (seal the secret key), sets its Auth Site URL and
   exact redirect URLs to the production frontend, and adds the dev frontend URL to the dev project's redirects.
