@@ -36,10 +36,10 @@ deprecated"), so the files were removed. Set in both environments:
 | Service | Variable | Where |
 |---|---|---|
 | backend | `ALLOWED_ORIGINS` = `https://${{frontend.RAILWAY_PUBLIC_DOMAIN}}` | both |
-| backend | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (sealed) | dev set; production pending |
+| backend | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (sealed) | both; production temporarily uses the dev project |
 | backend | `OPENAI_API_KEY` (seal it), `OPENAI_MODEL` | not set: the consultant answers 503 |
 | frontend | `API_URL` = `https://${{backend.RAILWAY_PUBLIC_DOMAIN}}` | both |
-| frontend | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | dev set; production pending |
+| frontend | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | both; production temporarily uses the dev project |
 
 Secret values are piped with `railway variable set KEY --stdin`, never passed as arguments. Never run an
 unfiltered `railway variables` or `railway run env`: they print the values.
@@ -51,7 +51,10 @@ unfiltered `railway variables` or `railway run env`: they print the values.
 - "Wait for CI" is off: the fork has no `ci` environment, so its CI fails and would block every deploy.
 - **Supabase Auth redirect URLs list exact frontend URLs, never a wildcard on `*.up.railway.app`**, which
   anyone can host on.
-- Production uses its own Supabase project, separate from dev and CI.
+- Production is meant to have its own Supabase project. **Until it does, it runs on the dev project** (owner's
+  decision, 2026-11-30): production users and data mix with dev and test data, and the test suite deletes test
+  accounts there.
+- Deploys are manual until the Railway GitHub App is installed on the fork ([open-items](open-items.md#deployment)).
 
 ## Checking a deployment
 
@@ -61,9 +64,9 @@ DEPLOY_FRONTEND_URL=https://... DEPLOY_BACKEND_URL=https://... uv run pytest tes
 
 Health, `config.js` pointing at the backend and not cached, security headers, private files returning 404,
 CORS refusing foreign and look-alike origins, 401 for missing and forged tokens, the sign-in page loading
-without errors. Dev: 6 passed on 2026-11-30.
+without errors. 2026-11-30: dev 6 passed; production (commit `e10415e`) 6 passed.
 
 ## Not done
 
-See [open-items](open-items.md#deployment): production secrets and Supabase project, `main` without the deploy
-files, villa assets, API docs exposed.
+See [open-items](open-items.md#deployment): a Supabase project of production's own, deploys on push, villa
+assets, API docs exposed.

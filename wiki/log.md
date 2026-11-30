@@ -217,3 +217,9 @@ by the owner's decision. Commits `76eb64c`, `d8a91c0`, `d5d342d`, `de5af69`, `e1
 Upstream `origin/dev` had gained its own Railway frontend files (commit `39f968f`) in parallel. The owner chose to
 work from the fork only: nothing merged from or pushed to upstream. Pages: [deployment](deployment.md),
 [open-items](open-items.md).
+
+## [2026-11-30] infra | dev merged into main, production deployed
+On the owner's request: `main` fast-forwarded to `dev` (`e10415e`) and pushed to the fork only. Production got
+the dev Supabase values through stdin (secret key sealed), temporarily, by the owner's decision. Both production
+services deployed `e10415e` by hand (no push trigger yet). `test_deployed.py` against production: 6 passed.
+Pages: [deployment](deployment.md), [open-items](open-items.md).

@@ -72,11 +72,11 @@ See [deployment.md](deployment.md).
 - **A push does not deploy yet.** The Railway GitHub App is not installed on the fork, so Railway cannot create
   deployment triggers and deploys are manual (`railway redeploy` or the dashboard). The owner installs the app for
   `OwnDesign`; then a trigger per service and environment is created.
-- **Production is not live.** The owner creates a separate Supabase project, runs the migrations on it (needs
-  approval), enters its values in the production services (seal the secret key), sets its Auth Site URL and
-  exact redirect URLs to the production frontend, and adds the dev frontend URL to the dev project's redirects.
-- **`main` has no deploy files** (`Dockerfile`, `Caddyfile`, entrypoint), so a production build fails until
-  `dev` is merged into `main`.
+- **Production runs on the dev Supabase project** (temporary, owner's decision). To separate: the owner creates a
+  Supabase project, runs the migrations on it (needs approval), replaces the production values (seal the secret
+  key), and sets its Auth Site URL and exact redirect URLs to the production frontend.
+- **Auth redirect URLs** do not list the Railway domains yet. Not needed while email confirmation is off and the
+  frontend sends no `redirectTo`; needed before emails or password reset.
 - **The fork is the deploy source.** Turn on branch protection for `main` and 2FA on the fork's account. The fork
   and upstream now diverge (both have Railway files of their own); reconciling them is the owners' call.
 - **Dev uses the local Supabase secret key.** Issue a separate key for Railway so each can be revoked alone.
