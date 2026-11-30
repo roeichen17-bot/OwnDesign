@@ -14,6 +14,8 @@ done
 for name in API_URL SUPABASE_URL; do
   eval "v=\$$name"
   case "$v" in
+    # api.js appends paths starting with /, so a trailing slash would give // and a 404.
+    */) echo "docker-entrypoint: $name must not end with /" >&2; exit 1 ;;
     https://?*) ;;
     *) echo "docker-entrypoint: $name must start with https://" >&2; exit 1 ;;
   esac

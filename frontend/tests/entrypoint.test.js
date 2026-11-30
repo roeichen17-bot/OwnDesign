@@ -55,7 +55,7 @@ test("rejects values that could break out of the JavaScript string", () => {
 
 test("the two URLs must use https", () => {
   for (const name of ["API_URL", "SUPABASE_URL"]) {
-    for (const bad of ["http://backend.example", "backend.example", "javascript:alert(1)//", "https:", "https://"]) {
+    for (const bad of ["http://backend.example", "backend.example", "javascript:alert(1)//", "https:", "https://", "https://backend.example/"]) {
       const { status, config } = run({ ...good, [name]: bad });
       assert.notEqual(status, 0, `${name}=${bad}`);
       assert.equal(config, null);

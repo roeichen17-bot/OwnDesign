@@ -63,7 +63,13 @@ def test_protected_route_refuses_anonymous_and_forged_tokens():
 def test_sign_in_page_loads_in_a_browser_without_errors(page):
     errors: list[str] = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.on("console", lambda message: message.type == "error" and errors.append(message.text))
+    # The pages declare no icon, so the browser's own /favicon.ico request 404s; that is not an app error.
+    page.on(
+        "console",
+        lambda message: message.type == "error"
+        and "favicon" not in message.location.get("url", "")
+        and errors.append(message.text),
+    )
     page.goto(f"{FRONTEND}/auth.html")
     page.wait_for_load_state("networkidle")
     assert page.locator("form").first.is_visible()
